@@ -40,8 +40,8 @@ public class Service {
         return Optional.empty();
     }
 
-//    public List<Book> findByTitle(String title){
-//
-//    }
+    public List<Book> findByTitle(String title){
+
+    }
 
 }
