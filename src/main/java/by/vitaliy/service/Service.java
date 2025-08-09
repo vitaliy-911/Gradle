@@ -1,0 +1,47 @@
+package by.vitaliy.service;
+
+import by.vitaliy.model.Book;
+import by.vitaliy.bookRepository.BookRepository;
+import com.google.inject.persist.Transactional;
+import jakarta.inject.Inject;
+import java.util.List;
+import java.util.Optional;
+
+public class Service {
+    private final BookRepository bookRepository;
+
+    @Inject
+    public Service(BookRepository bookRepository) {
+        this.bookRepository = bookRepository;
+    }
+
+    public List<Book> findAll() {
+        return bookRepository.findAll();
+    }
+
+    public Optional<Book> findById(Long id) {
+        return bookRepository.findById(id);
+    }
+
+    @Transactional
+    public Book save(Book book) {
+        return bookRepository.save(book);
+    }
+
+    @Transactional
+    public Optional<Book>update(Long id,String newTitle){
+        Optional<Book>bookOptional=bookRepository.findById(id);
+        if (bookOptional.isPresent()){
+            Book book = bookOptional.get();
+            book.setTitle(newTitle);
+            Book saveBook = bookRepository.save(book);
+            return Optional.ofNullable(saveBook);
+        }
+        return Optional.empty();
+    }
+
+    public List<Book> findByTitle(String title){
+
+    }
+
+}

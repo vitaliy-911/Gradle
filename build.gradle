@@ -1,0 +1,46 @@
+plugins {
+    id 'java'
+    id 'application'
+    id("com.github.johnrengelman.shadow") version "8.1.1"
+}
+
+group = 'by.vitaliy'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    implementation 'org.postgresql:postgresql:42.7.7'
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    implementation 'org.apache.logging.log4j:log4j-core:2.24.3'
+    implementation 'org.apache.logging.log4j:log4j-api:2.24.3'
+    implementation 'com.google.inject:guice:7.0.0'
+    implementation 'jakarta.persistence:jakarta.persistence-api:3.2.0'
+    implementation 'com.google.inject.extensions:guice-persist:7.0.0'
+    implementation 'org.hibernate.orm:hibernate-core:7.0.9.Final'
+    implementation("org.ow2.asm:asm:9.8")
+}
+
+test {
+    useJUnitPlatform()
+}
+jar {
+    manifest {
+        attributes 'Main-Class': 'by.vitaliy.BookApplication'
+    }
+}
+application {
+    mainClass = 'by.vitaliy.BookApplication'
+}
+
+shadowJar {
+    archiveFileName = 'book-manager.jar'
+}
+compileJava{
+    options.encoding = 'UTF-8'
+}
