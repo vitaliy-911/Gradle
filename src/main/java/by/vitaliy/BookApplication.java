@@ -2,6 +2,7 @@ package by.vitaliy;
 
 import by.vitaliy.config.AppModule;
 import by.vitaliy.model.Book;
+import by.vitaliy.model.BookDetails;
 import by.vitaliy.service.Service;
 import com.google.inject.Guice;
 import com.google.inject.Injector;
@@ -10,6 +11,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.util.List;
+import java.util.Optional;
 
 
 public class BookApplication {
@@ -23,18 +25,22 @@ public class BookApplication {
 
         Service service = injector.getInstance(Service.class);
         try {
-            Book book = new Book("Толстой", "Война и мир");
-            Book book1 = new Book("Достоевский", "Преступление и наказания");
-            service.save(book);
-            service.save(book1);
-            logger.info("Книги сохранены в базу данных");
+            Book book1 = new Book("Толстой", "Война и мир");
+//            BookDetails bookDetails =new BookDetails("978-5-123456_7",1869);
+//            service.saveWithDetails(book1,bookDetails);
 
+            logger.info("Создана книга с id :{}",book1.getId());
+            Optional<Book> details = service.findBookWithDetails(1L);
             List<Book> bookList = service.findAll();
-            bookList.forEach(System.out::println);
+            bookList.forEach(logger::info);
 
-            service.update(1L, "Преступления без наказания")
-                    .ifPresent(b -> logger.info(book1 + " обновлен "));
+//            service.update(1L, "Преступления без наказания")
+//                    .ifPresent(b -> logger.info(book1 + " обновлен "));
 
+//            logger.info("Ищем по назвению");
+//
+//            List<Book> byTitle = service.findByTitle("В");
+//            logger.info(byTitle);
 
 
         } catch (Exception e) {

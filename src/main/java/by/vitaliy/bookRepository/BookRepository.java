@@ -1,10 +1,10 @@
 package by.vitaliy.bookRepository;
 
 import by.vitaliy.model.Book;
+import by.vitaliy.model.BookDetails;
 import com.google.inject.Inject;
 import com.google.inject.persist.Transactional;
 import jakarta.persistence.EntityManager;
-
 
 import java.util.List;
 import java.util.Optional;
@@ -28,18 +28,18 @@ public class BookRepository {
         return Optional.ofNullable(book);
     }
 
-    @Transactional
-    public Book save(Book book) {
 
-        Book bookResult;
-        if (book.getId() == null) {
-            em.persist(book);
-            bookResult = book;
-        } else {
-            bookResult = em.merge(book);
-        }
-        return bookResult;
-    }
+//    public Book save(Book book) {
+//        Book bookResult;
+//        if (book.getId() == null) {
+//            em.persist(book);
+//            bookResult = book;
+//        } else {
+//            bookResult = em.merge(book);
+//        }
+//        return bookResult;
+//    }
+
 
     public List<Book> findByTitle(String title) {
         return em.createQuery("SELECT b FROM Book b WHERE b.title LIKE :title", Book.class)
@@ -52,6 +52,25 @@ public class BookRepository {
         return em.createNamedQuery("Book.findByAuthor", Book.class)
                 .setParameter("author", author)
                 .getResultList();
+    }
+
+    public Book saveWithDetails(Book book, BookDetails bookDetails) {
+        book.setBookDetails(bookDetails);
+        // bookDetails.setBook(book);
+        return em.merge(book);
+    }
+
+    public Optional<Book>findBookWithDetails(Long bookId){
+        Book book = em.find(Book.class,bookId);
+       return Optional.ofNullable(book);
+    }
+
+    public void updateBookDetails(Long id, String newIsbn) {
+        Book book = em.find(Book.class, id);
+        if (book!=null&&book.getBookDetails()!=null){
+            book.getBookDetails().setIsbn(newIsbn);
+            em.merge(book);
+        }
     }
 
 

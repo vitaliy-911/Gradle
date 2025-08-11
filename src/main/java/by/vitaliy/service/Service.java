@@ -1,9 +1,11 @@
 package by.vitaliy.service;
 
-import by.vitaliy.model.Book;
 import by.vitaliy.bookRepository.BookRepository;
+import by.vitaliy.model.Book;
+import by.vitaliy.model.BookDetails;
 import com.google.inject.persist.Transactional;
 import jakarta.inject.Inject;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -19,29 +21,44 @@ public class Service {
         return bookRepository.findAll();
     }
 
-    public Optional<Book> findById(Long id) {
-        return bookRepository.findById(id);
+//    public Optional<Book> findById(Long id) {
+//        return bookRepository.findById(id);
+//    }
+
+//    @Transactional
+//    public Book save(Book book) {
+//        return bookRepository.save(book);
+//    }
+//
+//    @Transactional
+//    public Optional<Book> update(Long id, String newTitle) {
+//        Optional<Book> bookOptional = bookRepository.findById(id);
+//        if (bookOptional.isPresent()) {
+//            Book book = bookOptional.get();
+//            book.setTitle(newTitle);
+//            Book saveBook = bookRepository.save(book);
+//            return Optional.ofNullable(saveBook);
+//        }
+//        return Optional.empty();
+//    }
+
+
+    public List<Book> findByTitle(String title) {
+        return bookRepository.findByTitle(title);
     }
 
     @Transactional
-    public Book save(Book book) {
-        return bookRepository.save(book);
+    public Book saveWithDetails(Book book, BookDetails bookDetails) {
+        return bookRepository.saveWithDetails(book, bookDetails);
+    }
+
+    public Optional<Book> findBookWithDetails(Long bookId) {
+        return bookRepository.findBookWithDetails(bookId);
     }
 
     @Transactional
-    public Optional<Book>update(Long id,String newTitle){
-        Optional<Book>bookOptional=bookRepository.findById(id);
-        if (bookOptional.isPresent()){
-            Book book = bookOptional.get();
-            book.setTitle(newTitle);
-            Book saveBook = bookRepository.save(book);
-            return Optional.ofNullable(saveBook);
-        }
-        return Optional.empty();
-    }
-
-    public List<Book> findByTitle(String title){
-
+    public void updateBookDetails(Long id, String newIsbn) {
+        bookRepository.updateBookDetails(id, newIsbn);
     }
 
 }

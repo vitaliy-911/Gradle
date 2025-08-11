@@ -10,6 +10,10 @@ public class Book {
 
     private String author;
 
+    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+    @JoinColumn(name = "details_id", nullable = false)
+    private BookDetails bookDetails;
+
     @Column(nullable = false)
     private String title;
 
@@ -19,6 +23,14 @@ public class Book {
     public Book(String author, String title) {
         this.author = author;
         this.title = title;
+    }
+
+    public BookDetails getBookDetails() {
+        return bookDetails;
+    }
+
+    public void setBookDetails(BookDetails bookDetails) {
+        this.bookDetails = bookDetails;
     }
 
     public Long getId() {
