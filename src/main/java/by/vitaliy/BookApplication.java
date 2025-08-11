@@ -3,6 +3,7 @@ package by.vitaliy;
 import by.vitaliy.config.AppModule;
 import by.vitaliy.model.Book;
 import by.vitaliy.model.BookDetails;
+import by.vitaliy.model.Review;
 import by.vitaliy.service.Service;
 import com.google.inject.Guice;
 import com.google.inject.Injector;
@@ -10,6 +11,7 @@ import com.google.inject.persist.PersistService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -25,11 +27,13 @@ public class BookApplication {
 
         Service service = injector.getInstance(Service.class);
         try {
-            Book book1 = new Book("Толстой", "Война и мир");
-//            BookDetails bookDetails =new BookDetails("978-5-123456_7",1869);
-//            service.saveWithDetails(book1,bookDetails);
+            Book book1 = new Book("Толстой", "Война и мир2");
+            BookDetails bookDetails = new BookDetails("1978-5-123456_7", 1869);
 
-            logger.info("Создана книга с id :{}",book1.getId());
+            List<Review> reviews = Arrays.asList(new Review("supper", 5));
+            service.saveWithDetails(book1, bookDetails, reviews);
+
+            logger.info("Создана книга с id :{}", book1.getId());
             Optional<Book> details = service.findBookWithDetails(1L);
             List<Book> bookList = service.findAll();
             bookList.forEach(logger::info);
@@ -45,8 +49,7 @@ public class BookApplication {
 
         } catch (Exception e) {
             logger.info("Ошибка сети");
-        }
-        finally {
+        } finally {
             persistService.stop();
         }
     }

@@ -2,8 +2,8 @@ package by.vitaliy.bookRepository;
 
 import by.vitaliy.model.Book;
 import by.vitaliy.model.BookDetails;
+import by.vitaliy.model.Review;
 import com.google.inject.Inject;
-import com.google.inject.persist.Transactional;
 import jakarta.persistence.EntityManager;
 
 import java.util.List;
@@ -54,20 +54,22 @@ public class BookRepository {
                 .getResultList();
     }
 
-    public Book saveWithDetails(Book book, BookDetails bookDetails) {
+    public Book saveWithDetails(Book book, BookDetails bookDetails, List<Review> reviews) {
         book.setBookDetails(bookDetails);
+        book.setReviews(reviews);
+        reviews.forEach(review -> review.setBook(book));
         // bookDetails.setBook(book);
         return em.merge(book);
     }
 
-    public Optional<Book>findBookWithDetails(Long bookId){
-        Book book = em.find(Book.class,bookId);
-       return Optional.ofNullable(book);
+    public Optional<Book> findBookWithDetails(Long bookId) {
+        Book book = em.find(Book.class, bookId);
+        return Optional.ofNullable(book);
     }
 
     public void updateBookDetails(Long id, String newIsbn) {
         Book book = em.find(Book.class, id);
-        if (book!=null&&book.getBookDetails()!=null){
+        if (book != null && book.getBookDetails() != null) {
             book.getBookDetails().setIsbn(newIsbn);
             em.merge(book);
         }

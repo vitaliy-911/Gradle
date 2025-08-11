@@ -4,6 +4,7 @@
     <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
     <class>by.vitaliy.model.Book</class>
     <class>by.vitaliy.model.BookDetails</class>
+    <class>by.vitaliy.model.Review</class>
     <properties>
         <property name="javax.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/book_db"/>
         <property name="javax.persistence.jdbc.user" value="user"/>

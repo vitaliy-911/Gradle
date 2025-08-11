@@ -3,6 +3,7 @@ package by.vitaliy.service;
 import by.vitaliy.bookRepository.BookRepository;
 import by.vitaliy.model.Book;
 import by.vitaliy.model.BookDetails;
+import by.vitaliy.model.Review;
 import com.google.inject.persist.Transactional;
 import jakarta.inject.Inject;
 
@@ -48,8 +49,8 @@ public class Service {
     }
 
     @Transactional
-    public Book saveWithDetails(Book book, BookDetails bookDetails) {
-        return bookRepository.saveWithDetails(book, bookDetails);
+    public Book saveWithDetails(Book book, BookDetails bookDetails, List<Review>reviews) {
+        return bookRepository.saveWithDetails(book, bookDetails,reviews);
     }
 
     public Optional<Book> findBookWithDetails(Long bookId) {

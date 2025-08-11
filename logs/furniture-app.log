@@ -1,0 +1,35 @@
+2025-08-10 20:44:12.982 [main] INFO  by.vitaliy.BookApplication - Книги сохранены в базу данных
+2025-08-10 20:44:13.321 [main] INFO  by.vitaliy.BookApplication - Book{id=4, author='Достоевский', title='Преступление и наказания'} обновлен 
+2025-08-10 20:45:37.437 [main] INFO  by.vitaliy.BookApplication - Книги сохранены в базу данных
+2025-08-10 20:45:37.781 [main] INFO  by.vitaliy.BookApplication - Book{id=6, author='Достоевский', title='Преступление и наказания'} обновлен 
+2025-08-10 20:46:37.059 [main] INFO  by.vitaliy.BookApplication - Книги сохранены в базу данных
+2025-08-10 20:46:37.414 [main] INFO  by.vitaliy.BookApplication - Book{id=8, author='Достоевский', title='Преступление и наказания'} обновлен 
+2025-08-10 20:46:37.471 [main] INFO  by.vitaliy.BookApplication - [Book{id=2, author='Достоевский', title='Преступление и наказания'}, Book{id=1, author='Толстой', title='Преступления без наказания'}, Book{id=4, author='Достоевский', title='Преступление и наказания'}, Book{id=6, author='Достоевский', title='Преступление и наказания'}, Book{id=8, author='Достоевский', title='Преступление и наказания'}]
+2025-08-10 20:47:49.752 [main] INFO  by.vitaliy.BookApplication - Книги сохранены в базу данных
+2025-08-10 20:47:50.078 [main] INFO  by.vitaliy.BookApplication - Book{id=10, author='Достоевский', title='Преступление и наказания'} обновлен 
+2025-08-10 20:47:50.078 [main] INFO  by.vitaliy.BookApplication - Ищем по назвению
+2025-08-10 20:47:50.140 [main] INFO  by.vitaliy.BookApplication - [Book{id=2, author='Достоевский', title='Преступление и наказания'}, Book{id=1, author='Толстой', title='Преступления без наказания'}, Book{id=4, author='Достоевский', title='Преступление и наказания'}, Book{id=6, author='Достоевский', title='Преступление и наказания'}, Book{id=8, author='Достоевский', title='Преступление и наказания'}, Book{id=10, author='Достоевский', title='Преступление и наказания'}]
+2025-08-10 20:48:47.611 [main] INFO  by.vitaliy.BookApplication - Книги сохранены в базу данных
+2025-08-10 20:48:47.942 [main] INFO  by.vitaliy.BookApplication - Book{id=12, author='Достоевский', title='Преступление и наказания'} обновлен 
+2025-08-10 20:48:47.942 [main] INFO  by.vitaliy.BookApplication - Ищем по назвению
+2025-08-10 20:48:48.003 [main] INFO  by.vitaliy.BookApplication - [Book{id=2, author='Достоевский', title='Преступление и наказания'}, Book{id=1, author='Толстой', title='Преступления без наказания'}, Book{id=4, author='Достоевский', title='Преступление и наказания'}, Book{id=6, author='Достоевский', title='Преступление и наказания'}, Book{id=8, author='Достоевский', title='Преступление и наказания'}, Book{id=10, author='Достоевский', title='Преступление и наказания'}, Book{id=12, author='Достоевский', title='Преступление и наказания'}]
+2025-08-10 20:50:10.815 [main] INFO  by.vitaliy.BookApplication - Книги сохранены в базу данных
+2025-08-10 20:50:11.144 [main] INFO  by.vitaliy.BookApplication - Book{id=14, author='Достоевский', title='Преступление и наказания'} обновлен 
+2025-08-10 20:50:11.145 [main] INFO  by.vitaliy.BookApplication - Ищем по назвению
+2025-08-10 20:50:11.206 [main] INFO  by.vitaliy.BookApplication - [Book{id=3, author='Толстой', title='Война и мир'}, Book{id=5, author='Толстой', title='Война и мир'}, Book{id=7, author='Толстой', title='Война и мир'}, Book{id=9, author='Толстой', title='Война и мир'}, Book{id=11, author='Толстой', title='Война и мир'}, Book{id=13, author='Толстой', title='Война и мир'}]
+2025-08-10 20:52:13.538 [main] INFO  by.vitaliy.BookApplication - Книги сохранены в базу данных
+2025-08-10 20:52:13.865 [main] INFO  by.vitaliy.BookApplication - Book{id=16, author='Достоевский', title='Преступление и наказания'} обновлен 
+2025-08-10 20:52:13.865 [main] INFO  by.vitaliy.BookApplication - Ищем по назвению
+2025-08-10 20:52:13.933 [main] INFO  by.vitaliy.BookApplication - [Book{id=3, author='Толстой', title='Война и мир'}, Book{id=5, author='Толстой', title='Война и мир'}, Book{id=7, author='Толстой', title='Война и мир'}, Book{id=9, author='Толстой', title='Война и мир'}, Book{id=11, author='Толстой', title='Война и мир'}, Book{id=13, author='Толстой', title='Война и мир'}, Book{id=15, author='Толстой', title='Война и мир'}]
+2025-08-11 20:11:34.058 [main] INFO  by.vitaliy.BookApplication - Создана книга с id :null
+2025-08-11 20:11:34.405 [main] INFO  by.vitaliy.BookApplication - Book{id=17, author='Толстой', title='Война и мир'}
+2025-08-11 20:18:37.181 [main] INFO  by.vitaliy.BookApplication - Ошибка сети
+2025-08-11 20:19:37.955 [main] INFO  by.vitaliy.BookApplication - Создана книга с id :null
+2025-08-11 20:22:54.021 [main] INFO  by.vitaliy.BookApplication - Создана книга с id :null
+2025-08-11 20:22:54.372 [main] INFO  by.vitaliy.BookApplication - Book{id=17, author='Толстой', title='Война и мир'}
+2025-08-11 20:23:10.860 [main] INFO  by.vitaliy.BookApplication - Создана книга с id :null
+2025-08-11 20:26:06.125 [main] INFO  by.vitaliy.BookApplication - Book{id=17, author='Толстой', title='Война и мир'}
+2025-08-11 20:47:32.948 [main] INFO  by.vitaliy.BookApplication - Ошибка сети
+2025-08-11 20:49:27.607 [main] INFO  by.vitaliy.BookApplication - Ошибка сети
+2025-08-11 20:51:40.337 [main] INFO  by.vitaliy.BookApplication - Создана книга с id :null
+2025-08-11 20:51:40.693 [main] INFO  by.vitaliy.BookApplication - Book{id=20, author='Толстой', title='Война и мир2'}

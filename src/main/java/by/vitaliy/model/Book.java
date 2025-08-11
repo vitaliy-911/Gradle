@@ -2,6 +2,9 @@ package by.vitaliy.model;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 public class Book {
     @Id
@@ -9,6 +12,9 @@ public class Book {
     private Long id;
 
     private String author;
+
+    @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+    private List<Review> reviews = new ArrayList<>();
 
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
     @JoinColumn(name = "details_id", nullable = false)
@@ -31,6 +37,14 @@ public class Book {
 
     public void setBookDetails(BookDetails bookDetails) {
         this.bookDetails = bookDetails;
+    }
+
+    public List<Review> getReviews() {
+        return reviews;
+    }
+
+    public void setReviews(List<Review> reviews) {
+        this.reviews = reviews;
     }
 
     public Long getId() {
