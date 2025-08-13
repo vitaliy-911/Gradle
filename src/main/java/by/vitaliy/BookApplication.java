@@ -1,6 +1,7 @@
 package by.vitaliy;
 
 import by.vitaliy.config.AppModule;
+import by.vitaliy.model.Author;
 import by.vitaliy.model.Book;
 import by.vitaliy.model.BookDetails;
 import by.vitaliy.model.Review;
@@ -14,6 +15,7 @@ import org.apache.logging.log4j.Logger;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 
 public class BookApplication {
@@ -27,11 +29,13 @@ public class BookApplication {
 
         Service service = injector.getInstance(Service.class);
         try {
-            Book book1 = new Book("Толстой", "Война и мир2");
+            Book book1 = new Book("Война и мир2");
             BookDetails bookDetails = new BookDetails("1978-5-123456_7", 1869);
 
             List<Review> reviews = Arrays.asList(new Review("supper", 5));
-            service.saveWithDetails(book1, bookDetails, reviews);
+            Set<Book> books = Set.of((new Book("Война и мир1")));
+            service.saveWithDetails(new Author("Лев Толстой"), bookDetails, reviews, books);
+
 
             logger.info("Создана книга с id :{}", book1.getId());
             Optional<Book> details = service.findBookWithDetails(1L);

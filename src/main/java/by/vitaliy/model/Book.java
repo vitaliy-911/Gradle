@@ -3,7 +3,9 @@ package by.vitaliy.model;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 public class Book {
@@ -11,7 +13,11 @@ public class Book {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String author;
+    @ManyToMany(cascade = {CascadeType.PERSIST,CascadeType.MERGE},fetch = FetchType.LAZY)
+    @JoinTable(name = "book_author",
+            joinColumns = @JoinColumn(name = "book_id"),
+            inverseJoinColumns = @JoinColumn(name = "author_id"))
+    private Set<Author> authors=new HashSet<>();
 
     @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
     private List<Review> reviews = new ArrayList<>();
@@ -26,8 +32,8 @@ public class Book {
     public Book() {
     }
 
-    public Book(String author, String title) {
-        this.author = author;
+    public Book( String title) {
+
         this.title = title;
     }
 
@@ -47,13 +53,19 @@ public class Book {
         this.reviews = reviews;
     }
 
+    public Set<Author> getAuthors() {
+        return authors;
+    }
+
+    public void setAuthors(Set<Author> authors) {
+        this.authors = authors;
+    }
+
     public Long getId() {
         return id;
     }
 
-    public String getAuthor() {
-        return author;
-    }
+
 
     public String getTitle() {
         return title;
@@ -63,9 +75,7 @@ public class Book {
         this.id = id;
     }
 
-    public void setAuthor(String author) {
-        this.author = author;
-    }
+
 
     public void setTitle(String title) {
         this.title = title;
@@ -75,7 +85,7 @@ public class Book {
     public String toString() {
         return "Book{" +
                 "id=" + id +
-                ", author='" + author + '\'' +
+                ", author='"  +
                 ", title='" + title + '\'' +
                 '}';
     }

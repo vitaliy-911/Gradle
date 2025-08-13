@@ -12,6 +12,7 @@ public class Review {
     private String text;
     @Column
     private Integer rating;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "book_id",nullable = false)
     private Book book;

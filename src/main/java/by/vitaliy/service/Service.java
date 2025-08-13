@@ -1,6 +1,7 @@
 package by.vitaliy.service;
 
 import by.vitaliy.bookRepository.BookRepository;
+import by.vitaliy.model.Author;
 import by.vitaliy.model.Book;
 import by.vitaliy.model.BookDetails;
 import by.vitaliy.model.Review;
@@ -9,6 +10,7 @@ import jakarta.inject.Inject;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 public class Service {
     private final BookRepository bookRepository;
@@ -49,8 +51,8 @@ public class Service {
     }
 
     @Transactional
-    public Book saveWithDetails(Book book, BookDetails bookDetails, List<Review>reviews) {
-        return bookRepository.saveWithDetails(book, bookDetails,reviews);
+    public Book saveWithDetails(Author author, BookDetails bookDetails, List<Review>reviews, Set<Book>books) {
+        return bookRepository.saveWithDetails(author, bookDetails,reviews,books);
     }
 
     public Optional<Book> findBookWithDetails(Long bookId) {

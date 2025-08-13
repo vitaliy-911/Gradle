@@ -1,5 +1,6 @@
 package by.vitaliy.bookRepository;
 
+import by.vitaliy.model.Author;
 import by.vitaliy.model.Book;
 import by.vitaliy.model.BookDetails;
 import by.vitaliy.model.Review;
@@ -8,6 +9,7 @@ import jakarta.persistence.EntityManager;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 public class BookRepository {
 
@@ -54,9 +56,11 @@ public class BookRepository {
                 .getResultList();
     }
 
-    public Book saveWithDetails(Book book, BookDetails bookDetails, List<Review> reviews) {
+    public Book saveWithDetails(Book book,Author author, BookDetails bookDetails, List<Review> reviews, Set<Book> books) {
         book.setBookDetails(bookDetails);
         book.setReviews(reviews);
+        author.setBooks(books);
+        books.forEach();
         reviews.forEach(review -> review.setBook(book));
         // bookDetails.setBook(book);
         return em.merge(book);
