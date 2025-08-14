@@ -30,17 +30,18 @@ public class BookApplication {
         Service service = injector.getInstance(Service.class);
         try {
             Book book1 = new Book("Война и мир2");
-            BookDetails bookDetails = new BookDetails("1978-5-123456_7", 1869);
-
+            BookDetails bookDetails = new BookDetails("11978-5-123456_7", 1869);
             List<Review> reviews = Arrays.asList(new Review("supper", 5));
-            Set<Book> books = Set.of((new Book("Война и мир1")));
-            service.saveWithDetails(new Author("Лев Толстой"), bookDetails, reviews, books);
+            Set<Author> authors = Set.of((new Author("Лев Толстой")));
+
+            Book book = service.saveWithDetails(book1, bookDetails, reviews, authors);
+            logger.info(book);
 
 
-            logger.info("Создана книга с id :{}", book1.getId());
-            Optional<Book> details = service.findBookWithDetails(1L);
-            List<Book> bookList = service.findAll();
-            bookList.forEach(logger::info);
+//            logger.info("Создана книга с id :{}", book1.getId());
+//            Optional<Book> details = service.findBookWithDetails(1L);
+//            List<Book> bookList = service.findAll();
+//            bookList.forEach(logger::info);
 
 //            service.update(1L, "Преступления без наказания")
 //                    .ifPresent(b -> logger.info(book1 + " обновлен "));

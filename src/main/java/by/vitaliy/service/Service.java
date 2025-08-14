@@ -51,8 +51,8 @@ public class Service {
     }
 
     @Transactional
-    public Book saveWithDetails(Author author, BookDetails bookDetails, List<Review>reviews, Set<Book>books) {
-        return bookRepository.saveWithDetails(author, bookDetails,reviews,books);
+    public Book saveWithDetails(Book book, BookDetails bookDetails, List<Review>reviews, Set<Author>authors) {
+        return bookRepository.saveWithDetails(book, bookDetails,reviews,authors);
     }
 
     public Optional<Book> findBookWithDetails(Long bookId) {

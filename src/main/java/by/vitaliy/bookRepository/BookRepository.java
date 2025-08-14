@@ -56,12 +56,14 @@ public class BookRepository {
                 .getResultList();
     }
 
-    public Book saveWithDetails(Book book,Author author, BookDetails bookDetails, List<Review> reviews, Set<Book> books) {
+    public Book saveWithDetails(Book book, BookDetails bookDetails, List<Review> reviews, Set<Author> authors) {
         book.setBookDetails(bookDetails);
         book.setReviews(reviews);
-        author.setBooks(books);
-        books.forEach();
+        book.setAuthors(authors);
+
         reviews.forEach(review -> review.setBook(book));
+        authors.forEach(author -> author.getBooks().add(book));
+
         // bookDetails.setBook(book);
         return em.merge(book);
     }

@@ -33,3 +33,7 @@
 2025-08-11 20:49:27.607 [main] INFO  by.vitaliy.BookApplication - Ошибка сети
 2025-08-11 20:51:40.337 [main] INFO  by.vitaliy.BookApplication - Создана книга с id :null
 2025-08-11 20:51:40.693 [main] INFO  by.vitaliy.BookApplication - Book{id=20, author='Толстой', title='Война и мир2'}
+2025-08-14 19:16:14.344 [main] INFO  by.vitaliy.BookApplication - Ошибка сети
+2025-08-14 19:20:16.655 [main] INFO  by.vitaliy.BookApplication - Ошибка сети
+2025-08-14 19:21:08.913 [main] INFO  by.vitaliy.BookApplication - Ошибка сети
+2025-08-14 19:21:28.648 [main] INFO  by.vitaliy.BookApplication - Book{id=21, author=', title='Война и мир2'}
