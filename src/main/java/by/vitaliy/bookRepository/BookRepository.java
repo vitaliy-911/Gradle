@@ -6,6 +6,7 @@ import by.vitaliy.model.BookDetails;
 import by.vitaliy.model.Review;
 import com.google.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 import java.util.List;
 import java.util.Optional;
@@ -79,6 +80,30 @@ public class BookRepository {
             book.getBookDetails().setIsbn(newIsbn);
             em.merge(book);
         }
+    }
+
+    public List<Book> findBookWithDetailByIsbn(String isbn) {
+        TypedQuery<Book> query = em.createQuery("SELECT b FROM Book b WHERE b.bookDetails.isbn = :isbn ORDER BY b.bookDetails.publicationYear DESC", Book.class);
+        query.setParameter("isbn", isbn);
+        return query.getResultList();
+    }
+
+    public long countBooksAuthorYear(int year) {
+        TypedQuery<Long> query = em.createQuery("SELECT COUNT(b) FROM Book b WHERE b.bookDetails.publicationYear > :year", Long.class);
+        query.setParameter("year", year);
+        return query.getSingleResult();
+    }
+
+    public List<Review> findReviewsByBookId(Long bookId) {
+        TypedQuery<Review> query = em.createQuery("SELECT r FROM Review r WHERE r.book.id = :bookID ", Review.class);
+        query.setParameter("bookId", bookId);
+        return query.getResultList();
+    }
+
+    public List<Author> findAuthorsByBookId(Long bookId) {
+        TypedQuery<Author> query = em.createQuery("SELECT a FROM Author a JOIN a.books b WHERE b.id= :bookId", Author.class);
+        query.setParameter("bookId", bookId);
+        return query.getResultList();
     }
 
 
