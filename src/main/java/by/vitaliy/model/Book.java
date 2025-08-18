@@ -85,8 +85,8 @@ public class Book {
     public String toString() {
         return "Book{" +
                 "id=" + id +
-                ", author='"  +
                 ", title='" + title + '\'' +
                 '}';
     }
+
 }

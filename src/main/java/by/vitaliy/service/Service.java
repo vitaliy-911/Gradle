@@ -5,6 +5,7 @@ import by.vitaliy.model.Author;
 import by.vitaliy.model.Book;
 import by.vitaliy.model.BookDetails;
 import by.vitaliy.model.Review;
+import com.google.common.base.Objects;
 import com.google.inject.persist.Transactional;
 import jakarta.inject.Inject;
 
@@ -51,8 +52,8 @@ public class Service {
     }
 
     @Transactional
-    public Book saveWithDetails(Book book, BookDetails bookDetails, List<Review>reviews, Set<Author>authors) {
-        return bookRepository.saveWithDetails(book, bookDetails,reviews,authors);
+    public Book saveWithDetails(Book book, BookDetails bookDetails, List<Review> reviews, Set<Author> authors) {
+        return bookRepository.saveWithDetails(book, bookDetails, reviews, authors);
     }
 
     public Optional<Book> findBookWithDetails(Long bookId) {
@@ -62,6 +63,46 @@ public class Service {
     @Transactional
     public void updateBookDetails(Long id, String newIsbn) {
         bookRepository.updateBookDetails(id, newIsbn);
+    }
+
+    public List<Book> findBookByTitle(String title) {
+        return bookRepository.findBookByTitle(title);
+    }
+
+    public List<Book> findBooksByAuthor(String authorName) {
+        return bookRepository.findBooksByAuthor(authorName);
+    }
+
+    public List<Book> findBooksByYear(int year) {
+        return bookRepository.findBooksByYear(year);
+    }
+
+    public List<Book> findBooksByIsbn(String isbn) {
+        return bookRepository.findBooksByIsbn(isbn);
+    }
+
+    public List<Review> findReviewsByBook(int id){
+        return bookRepository.findReviewsByBook(id);
+    }
+
+//    public List<Objects[]>findByRating(int rating){
+//        return bookRepository.findByRating(rating);
+//    }
+
+    public List<Author> findAuthorByBooks(int idBook){
+        return bookRepository.findAuthorByBooks(idBook);
+    }
+
+    public long countReviewsByBookId(int bookId) {
+        return bookRepository.countReviewsByBookId(bookId);
+    }
+
+    public List<Book> findBooksWhereNotReview(){
+        return bookRepository.findBooksWhereNotReview();
+    }
+
+    public  List<Book>FindBooksTopFiveByYear(){
+        return bookRepository.FindBooksTopFiveByYear();
     }
 
 }
